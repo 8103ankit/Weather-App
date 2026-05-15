@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .weather-container {
+            text-align: center;
+        }
+        .weather-icon {
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Weather App</h1>
+    <div class="weather-container">
+        <h2>Weather in <span id="city"></span></h2>
+        <img class="weather-icon" src="" alt="Weather Icon" id="weather-icon">
+        <p>Temperature: <span id="temperature"></span>°C</p>
+        <p>Weather: <span id="weather-description"></span></p>
+    </div>
+
+    <script>
+       let cityName='Mumbai';
+        fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}`).then((res)=>{
+            return res.json();
+
+        }).then((data)=>{
+            console.log(data);
+        })
+        // const apiKey = 'YOUR_OPENWEATHERMAP_API_KEY';
+        // const apiUrl = 'https://pro.openweathermap.org/data/2.5/forecast/climate?q=London&appid={API key}';
+        // console.log(apiUrl)
+        // const units = 'metric'; // You can use 'imperial' for Fahrenheit
+
+        // const cityInput = prompt("Enter city name:");
+        // if (cityInput) {
+        //     fetch(`${apiUrl}${cityInput}&appid=${apiKey}&units=${units}`)
+        //         .then(response => response.json())
+        //         .then(data => {
+        //             document.getElementById('city').textContent = data.name;
+        //             document.getElementById('temperature').textContent = data.main.temp;
+        //             document.getElementById('weather-description').textContent = data.weather[0].description;
+        //             document.getElementById('weather-icon').src = `https://openweathermap.org/img/w/${data.weather[0].icon}.png`;
+        //         })
+        //         .catch(error => {
+        //             console.error('Error fetching weather data:', error);
+        //         });
+        // } else {
+        //     alert("Please enter a city name.");
+        // }
+    </script>
+</body>
+</html>
+
+
+
+
